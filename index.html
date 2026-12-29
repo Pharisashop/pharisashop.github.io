@@ -11,7 +11,26 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
-<style>html,body{margin:0;height:100%;background:#fff}iframe{border:0;width:100%;height:100%;display:block}</style>
+<style>html,body{margin:0;height:100%;background:#fff}iframe{border:0;width:100%;height:100%;display:block}
+#ld{position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;font-family:-apple-system,"Sukhumvit Set","Noto Sans Thai",sans-serif;color:#6B5210;text-align:center;transition:opacity .4s}
+#ld.off{opacity:0;pointer-events:none}
+#ld .lg{width:220px;height:140px;background:linear-gradient(135deg,#C9A53A,#8C6D1F);-webkit-mask:url(logo-mask.png) center/contain no-repeat;mask:url(logo-mask.png) center/contain no-repeat}
+#ld .bar{width:150px;height:5px;border-radius:5px;background:#F6E7B0;overflow:hidden}
+#ld .bar i{display:block;width:45%;height:100%;border-radius:5px;background:#B08D2E;animation:mv 1.2s ease-in-out infinite}
+@keyframes mv{0%{transform:translateX(-110%)}100%{transform:translateX(240%)}}
+#ld p{margin:0;font-size:17px;font-weight:600}#ld small{font-size:14px;color:#6f6650;min-height:20px}
+#ld button{display:none;font:600 16px inherit;font-family:inherit;color:#fff;background:#B08D2E;border:0;border-radius:12px;padding:12px 24px}
+</style>
 </head><body>
-<iframe src="https://script.google.com/macros/s/AKfycbx23dAWE-STt1PbWlxZWesZzZ51v-6Seazz4jAOMfKRsANAktHI2mX3MyW9scsHFxQkrw/exec" allow="camera; clipboard-write"></iframe>
+<div id="ld" role="status"><div class="lg" aria-label="Pharisa Shop"></div><div class="bar"><i></i></div><p>กำลังโหลด…</p><small id="ldm">รอสักครู่นะคะ</small><button id="ldb" onclick="location.reload()">ลองใหม่</button></div>
+<iframe id="app" src="https://script.google.com/macros/s/AKfycbx23dAWE-STt1PbWlxZWesZzZ51v-6Seazz4jAOMfKRsANAktHI2mX3MyW9scsHFxQkrw/exec" allow="camera; clipboard-write"></iframe>
+<script>
+(function(){var l=document.getElementById('ld'),m=document.getElementById('ldm'),b=document.getElementById('ldb'),f=document.getElementById('app'),done=0;
+function hide(){if(done)return;done=1;l.className='off';setTimeout(function(){l.style.display='none'},450)}
+/* แอปอยู่ใน iframe ของ Google: load มาก่อนหน้าแอปวาดเสร็จเล็กน้อย จึงรอต่ออีกนิดก่อนซ่อน */
+f.addEventListener('load',function(){setTimeout(hide,1200)});
+setTimeout(function(){if(!done)m.textContent='เน็ตช้านิดหน่อย รออีกแป๊บนะคะ'},9000);
+setTimeout(function(){if(!done){m.textContent='ยังเปิดไม่ได้ ลองเช็กอินเทอร์เน็ตแล้วกดลองใหม่ค่ะ';b.style.display='block'}},25000);
+})();
+</script>
 </body></html>
